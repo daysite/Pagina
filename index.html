@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Buscar por DNI</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      text-align: center;
+      padding: 50px;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      display: inline-block;
+    }
+
+    input {
+      padding: 10px;
+      width: 200px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .resultado {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Buscar persona por DNI</h2>
+    <input type="text" id="dni" placeholder="Ingresa DNI">
+    <br>
+    <button onclick="buscar()">Buscar</button>
+
+    <div class="resultado" id="resultado"></div>
+  </div>
+
+  <script>
+    // Base de datos simulada
+    const personas = {
+      "60803875": "Carlos Emerson Chonlon Sandoval"
+    };
+
+    function buscar() {
+      const dni = document.getElementById("dni").value.trim();
+      const resultado = document.getElementById("resultado");
+
+      if (personas[dni]) {
+        resultado.textContent = "Nombre: " + personas[dni];
+      } else {
+        resultado.textContent = "No se encontró el DNI";
+      }
+    }
+  </script>
+
+</body>
+</html>
